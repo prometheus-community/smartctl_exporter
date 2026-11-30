@@ -119,6 +119,7 @@ func (smart *SMARTctl) Collect() {
 		smart.mineSCSIErrorCounterLog()
 		smart.mineSCSIBytesRead()
 		smart.mineSCSIBytesWritten()
+		smart.mineSCSISasPhyEventCounters()
 	}
 }
 
@@ -675,4 +676,69 @@ func (smart *SMARTctl) mineSCSIErrorCounterLog() {
 			smart.device.device,
 		)
 	}
+}
+
+var (
+	sasPortKeyRe = regexp.MustCompile(`^scsi_sas_port_\d+$`)
+	sasPhyKeyRe  = regexp.MustCompile(`^phy_\d+$`)
+)
+
+// mineSCSISasPhyEventCounters exports the link error counters of every phy of
+// every port found in the SAS Protocol Specific Port log page. The objects are
+// only present when smartctl was run with --log=sasphy. Phys without an
+// attached device are exported too, so that series do not disappear when a
+// link goes down.
+func (smart *SMARTctl) mineSCSISasPhyEventCounters() {
+	counters := []struct {
+		desc *prometheus.Desc
+		key  string
+	}{
+		{metricSCSISasPhyInvalidDwords, "invalid_dword_count"},
+		{metricSCSISasPhyRunningDisparityErrors, "running_disparity_error_count"},
+		{metricSCSISasPhyLossOfDwordSync, "loss_of_dword_synchronization_count"},
+		{metricSCSISasPhyResetProblems, "phy_reset_problem_count"},
+	}
+	// The labels come from the drive. Skip repeated (port, phy) pairs so that a
+	// misbehaving firmware cannot make the scrape fail with duplicate series.
+	seen := map[[2]string]bool{}
+	smart.json.ForEach(func(portKey, port gjson.Result) bool {
+		if !sasPortKeyRe.MatchString(portKey.String()) {
+			return true
+		}
+		portID := port.Get("relative_target_port_id")
+		if !portID.Exists() {
+			return true
+		}
+		port.ForEach(func(phyKey, phy gjson.Result) bool {
+			if !sasPhyKeyRe.MatchString(phyKey.String()) {
+				return true
+			}
+			phyID := phy.Get("identifier")
+			if !phyID.Exists() {
+				return true
+			}
+			key := [2]string{portID.String(), phyID.String()}
+			if seen[key] {
+				smart.logger.Debug("Skipping duplicate SAS phy", "device", smart.device.device, "port", key[0], "phy", key[1])
+				return true
+			}
+			seen[key] = true
+			for _, c := range counters {
+				value := phy.Get(c.key)
+				if !value.Exists() {
+					continue
+				}
+				smart.ch <- prometheus.MustNewConstMetric(
+					c.desc,
+					prometheus.CounterValue,
+					value.Float(),
+					smart.device.device,
+					portID.String(),
+					phyID.String(),
+				)
+			}
+			return true
+		})
+		return true
+	})
 }

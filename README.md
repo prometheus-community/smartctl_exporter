@@ -44,6 +44,11 @@ Flags:
                                  Device type to use during automatic scan. Special by-id value forces predictable device names. (repeatable)
       --smartctl.powermode-check="standby"
                                  Whether or not to check powermode before fetching data
+      --[no-]smartctl.sas-phy-log
+                                 Collect the link error counters of the drive-side SAS phys from the Protocol Specific Port log page
+                                 (smartctl --log=sasphy). Requires smartctl 7.3 or newer for JSON output. SCSI devices that do not list the
+                                 log page are skipped silently by smartctl. A failed read of the log, or a page that is not SAS, sets bit 2
+                                 of smartctl exit status, which is logged as a warning and reported in smartctl_device_smartctl_exit_status.
       --web.telemetry-path="/metrics"
                                  Path under which to expose metrics
       --[no-]web.systemd-socket  Use systemd socket activation listeners instead of port listeners (Linux only).

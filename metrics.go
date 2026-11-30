@@ -298,6 +298,46 @@ var (
 		},
 		nil,
 	)
+	metricSCSISasPhyInvalidDwords = prometheus.NewDesc(
+		"smartctl_scsi_sas_phy_invalid_dwords_total",
+		"Number of invalid dwords received by the drive-side SAS phy",
+		[]string{
+			"device",
+			"port",
+			"phy",
+		},
+		nil,
+	)
+	metricSCSISasPhyRunningDisparityErrors = prometheus.NewDesc(
+		"smartctl_scsi_sas_phy_running_disparity_errors_total",
+		"Number of running disparity errors seen by the drive-side SAS phy",
+		[]string{
+			"device",
+			"port",
+			"phy",
+		},
+		nil,
+	)
+	metricSCSISasPhyLossOfDwordSync = prometheus.NewDesc(
+		"smartctl_scsi_sas_phy_loss_of_dword_sync_total",
+		"Number of times the drive-side SAS phy lost dword synchronization",
+		[]string{
+			"device",
+			"port",
+			"phy",
+		},
+		nil,
+	)
+	metricSCSISasPhyResetProblems = prometheus.NewDesc(
+		"smartctl_scsi_sas_phy_reset_problems_total",
+		"Number of phy reset problems of the drive-side SAS phy",
+		[]string{
+			"device",
+			"port",
+			"phy",
+		},
+		nil,
+	)
 	metricReadErrorsCorrectedByRereadsRewrites = prometheus.NewDesc(
 		"smartctl_read_errors_corrected_by_rereads_rewrites",
 		"Read Errors Corrected by ReReads/ReWrites",
