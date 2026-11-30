@@ -7,7 +7,9 @@ script_dir=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 data_dir="${script_dir}/smartctl-data"
 
 # The original script used --xall but that doesn't work
-# This matches the command in readSMARTctl()
+# This matches the command in readSMARTctl() with default flags; add
+# --log=background to capture SCSI background scan results
+# (--smartctl.scsi-background-scan-log)
 smartctl_args="--json --info --health --attributes --tolerance=verypermissive \
 --nocheck=standby --format=brief --log=error"
 
