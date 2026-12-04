@@ -112,6 +112,9 @@ func (smart *SMARTctl) Collect() {
 		smart.mineNvmeBytesRead()
 		smart.mineNvmeBytesWritten()
 	}
+	if smart.device.protocol == "ATA" {
+		smart.mineSataPhyEvents()
+	}
 	// SCSI, SAS
 	if smart.device.interfaceType == "scsi" {
 		smart.mineSCSIUsedEnduranceIndicator()
@@ -506,17 +509,27 @@ func (smart *SMARTctl) mineDeviceStatistics() {
 			)
 		}
 	}
+}
 
-	for _, statistic := range smart.json.Get("sata_phy_event_counters.table").Array() {
+// mineSataPhyEvents exports the SATA Phy Event Counters log (GP log 0x11),
+// which is present only when smartctl was run with --log=sataphy. smartctl
+// names every vendor specific counter "Vendor specific" and every unlisted
+// one "Unknown", so the numeric id is what keeps the series unique.
+func (smart *SMARTctl) mineSataPhyEvents() {
+	seen := map[int64]bool{}
+	for _, counter := range smart.json.Get("sata_phy_event_counters.table").Array() {
+		id := counter.Get("id")
+		if !id.Exists() || seen[id.Int()] {
+			continue
+		}
+		seen[id.Int()] = true
 		smart.ch <- prometheus.MustNewConstMetric(
-			metricDeviceStatistics,
-			prometheus.GaugeValue,
-			statistic.Get("value").Float(),
+			metricDeviceSataPhyEvents,
+			prometheus.CounterValue,
+			counter.Get("value").Float(),
 			smart.device.device,
-			"SATA PHY Event Counters",
-			strings.TrimSpace(statistic.Get("name").String()),
-			"V---",
-			"valid",
+			id.String(),
+			strings.TrimSpace(counter.Get("name").String()),
 		)
 	}
 }
