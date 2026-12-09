@@ -210,6 +210,22 @@ var (
 		},
 		nil,
 	)
+	metricDeviceWarningTemperature = prometheus.NewDesc(
+		"smartctl_device_warning_temperature_seconds_total",
+		"Cumulative time the device composite temperature has been at or above its warning threshold, as reported by the device in whole minutes",
+		[]string{
+			"device",
+		},
+		nil,
+	)
+	metricDeviceCriticalTemperature = prometheus.NewDesc(
+		"smartctl_device_critical_temperature_seconds_total",
+		"Cumulative time the device composite temperature has been at or above its critical threshold, as reported by the device in whole minutes",
+		[]string{
+			"device",
+		},
+		nil,
+	)
 	metricDeviceSmartStatus = prometheus.NewDesc(
 		"smartctl_device_smart_status",
 		"General smart status",
