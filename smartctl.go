@@ -111,6 +111,7 @@ func (smart *SMARTctl) Collect() {
 		smart.mineNvmeNumErrLogEntries()
 		smart.mineNvmeBytesRead()
 		smart.mineNvmeBytesWritten()
+		smart.mineNvmeTemperatureTimes()
 	}
 	// SCSI, SAS
 	if smart.device.interfaceType == "scsi" {
@@ -436,6 +437,34 @@ func (smart *SMARTctl) mineNvmeBytesWritten() {
 		value.Float()*1000.0*512.0,
 		smart.device.device,
 	)
+}
+
+// mineNvmeTemperatureTimes exports the Warning and Critical Composite
+// Temperature Time fields of the NVMe SMART / Health Information log.
+// The controller reports them as cumulative minute counts; they are
+// converted to seconds, so rate() moves in 60 s steps. smartctl omits a
+// field when both its value and the controller's matching threshold
+// (WCTEMP/CCTEMP) are zero, so a series may first appear with a non-zero
+// value.
+func (smart *SMARTctl) mineNvmeTemperatureTimes() {
+	for _, f := range []struct {
+		desc *prometheus.Desc
+		path string
+	}{
+		{metricDeviceWarningTemperature, "nvme_smart_health_information_log.warning_temp_time"},
+		{metricDeviceCriticalTemperature, "nvme_smart_health_information_log.critical_comp_time"},
+	} {
+		value := smart.json.Get(f.path)
+		if !value.Exists() {
+			continue
+		}
+		smart.ch <- prometheus.MustNewConstMetric(
+			f.desc,
+			prometheus.CounterValue,
+			value.Float()*60.0,
+			smart.device.device,
+		)
+	}
 }
 
 func (smart *SMARTctl) mineSCSIBytesRead() {
