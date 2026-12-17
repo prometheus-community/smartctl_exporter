@@ -1,0 +1,539 @@
+{
+	"device": {
+		"info_name": "/dev/sdj",
+		"name": "/dev/sdj",
+		"protocol": "SCSI",
+		"type": "scsi"
+	},
+	"device_type": {
+		"name": "disk",
+		"scsi_terminology": "Peripheral Device Type [PDT]",
+		"scsi_value": 0
+	},
+	"form_factor": {
+		"name": "3.5 inches",
+		"scsi_value": 2
+	},
+	"json_format_version": [
+		1,
+		0
+	],
+	"local_time": {
+		"asctime": "Fri Feb 13 23:31:30 2009 UTC",
+		"time_t": 1234567890
+	},
+	"logical_block_size": 512,
+	"logical_unit_id": "0x1234567890abcdef",
+	"physical_block_size": 4096,
+	"power_on_time": {
+		"hours": 28037,
+		"minutes": 10
+	},
+	"rotation_rate": 7200,
+	"scsi_background_scan": {
+		"result_1": {
+			"accumulated_power_on": {
+				"minutes": 377495
+			},
+			"asc": 24,
+			"ascq": 4,
+			"lba": 1835204352,
+			"parameter_code": 1,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_10": {
+			"accumulated_power_on": {
+				"minutes": 1666547
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 3175384,
+			"parameter_code": 10,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_11": {
+			"accumulated_power_on": {
+				"minutes": 1667999
+			},
+			"asc": 17,
+			"ascq": 0,
+			"lba": 11177256,
+			"parameter_code": 11,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Medium Error",
+				"value": 3
+			}
+		},
+		"result_12": {
+			"accumulated_power_on": {
+				"minutes": 1671967
+			},
+			"asc": 17,
+			"ascq": 0,
+			"lba": 57690232,
+			"parameter_code": 12,
+			"reassign_status": {
+				"string": "Require Write or Reassign Blocks command",
+				"value": 1
+			},
+			"sense_key": {
+				"string": "Medium Error",
+				"value": 3
+			}
+		},
+		"result_13": {
+			"accumulated_power_on": {
+				"minutes": 1671967
+			},
+			"asc": 17,
+			"ascq": 0,
+			"lba": 57690248,
+			"parameter_code": 13,
+			"reassign_status": {
+				"string": "Require Write or Reassign Blocks command",
+				"value": 1
+			},
+			"sense_key": {
+				"string": "Medium Error",
+				"value": 3
+			}
+		},
+		"result_2": {
+			"accumulated_power_on": {
+				"minutes": 1040762
+			},
+			"asc": 24,
+			"ascq": 4,
+			"lba": 68787888,
+			"parameter_code": 2,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_3": {
+			"accumulated_power_on": {
+				"minutes": 1221455
+			},
+			"asc": 24,
+			"ascq": 4,
+			"lba": 6106544,
+			"parameter_code": 3,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_4": {
+			"accumulated_power_on": {
+				"minutes": 1584731
+			},
+			"asc": 17,
+			"ascq": 0,
+			"lba": 16864816,
+			"parameter_code": 4,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Medium Error",
+				"value": 3
+			}
+		},
+		"result_49152": {
+			"accumulated_power_on": {
+				"minutes": 1581830
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 396923,
+			"parameter_code": 49152,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_49153": {
+			"accumulated_power_on": {
+				"minutes": 1598288
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 281474977467048,
+			"parameter_code": 49153,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_49154": {
+			"accumulated_power_on": {
+				"minutes": 1634646
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 281474977827646,
+			"parameter_code": 49154,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_49155": {
+			"accumulated_power_on": {
+				"minutes": 1637949
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 5429156,
+			"parameter_code": 49155,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_49156": {
+			"accumulated_power_on": {
+				"minutes": 1659091
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 1388718,
+			"parameter_code": 49156,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_49157": {
+			"accumulated_power_on": {
+				"minutes": 1661079
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 39931716,
+			"parameter_code": 49157,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_49158": {
+			"accumulated_power_on": {
+				"minutes": 1662423
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 281474978196646,
+			"parameter_code": 49158,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_49159": {
+			"accumulated_power_on": {
+				"minutes": 1666547
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 281474977107579,
+			"parameter_code": 49159,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_49160": {
+			"accumulated_power_on": {
+				"minutes": 1668168
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 1477557,
+			"parameter_code": 49160,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_49161": {
+			"accumulated_power_on": {
+				"minutes": 1676609
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 7133074,
+			"parameter_code": 49161,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_5": {
+			"accumulated_power_on": {
+				"minutes": 1598288
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 6051136,
+			"parameter_code": 5,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_6": {
+			"accumulated_power_on": {
+				"minutes": 1634646
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 8935920,
+			"parameter_code": 6,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_7": {
+			"accumulated_power_on": {
+				"minutes": 1660467
+			},
+			"asc": 17,
+			"ascq": 0,
+			"lba": 11887920,
+			"parameter_code": 7,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Medium Error",
+				"value": 3
+			}
+		},
+		"result_8": {
+			"accumulated_power_on": {
+				"minutes": 1662423
+			},
+			"asc": 24,
+			"ascq": 8,
+			"lba": 11887920,
+			"parameter_code": 8,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Recovered Error",
+				"value": 1
+			}
+		},
+		"result_9": {
+			"accumulated_power_on": {
+				"minutes": 1663811
+			},
+			"asc": 17,
+			"ascq": 0,
+			"lba": 13984776,
+			"parameter_code": 9,
+			"reassign_status": {
+				"string": "Recovered via rewrite in-place",
+				"value": 5
+			},
+			"sense_key": {
+				"string": "Medium Error",
+				"value": 3
+			}
+		},
+		"status": {
+			"number_medium_scans_performed": 35,
+			"number_scans_performed": 35,
+			"scan_progress": "0.00%",
+			"string": "waiting until BMS interval timer expires",
+			"value": 8
+		}
+	},
+	"scsi_error_counter_log": {
+		"read": {
+			"correction_algorithm_invocations": 331,
+			"errors_corrected_by_eccdelayed": 324,
+			"errors_corrected_by_eccfast": 0,
+			"errors_corrected_by_rereads_rewrites": 0,
+			"gigabytes_processed": "1781373.416",
+			"total_errors_corrected": 324,
+			"total_uncorrected_errors": 1
+		},
+		"verify": {
+			"correction_algorithm_invocations": 3,
+			"errors_corrected_by_eccdelayed": 3,
+			"errors_corrected_by_eccfast": 0,
+			"errors_corrected_by_rereads_rewrites": 0,
+			"gigabytes_processed": "4097.192",
+			"total_errors_corrected": 3,
+			"total_uncorrected_errors": 0
+		},
+		"write": {
+			"correction_algorithm_invocations": 0,
+			"errors_corrected_by_eccdelayed": 0,
+			"errors_corrected_by_eccfast": 0,
+			"errors_corrected_by_rereads_rewrites": 0,
+			"gigabytes_processed": "213951.366",
+			"total_errors_corrected": 0,
+			"total_uncorrected_errors": 0
+		}
+	},
+	"scsi_grown_defect_list": 0,
+	"scsi_lb_provisioning": {
+		"management_enabled": {
+			"name": "LBPME",
+			"value": 0
+		},
+		"name": "fully provisioned",
+		"read_zeros": {
+			"name": "LBPRZ",
+			"value": 0
+		},
+		"value": 0
+	},
+	"scsi_model_name": "SEAGATE ST8000NM014A",
+	"scsi_product": "ST8000NM014A",
+	"scsi_protection_interval_bytes_per_lb": 8,
+	"scsi_protection_type": 2,
+	"scsi_revision": "CSLE",
+	"scsi_start_stop_cycle_counter": {
+		"accumulated_load_unload_cycles": 1445,
+		"accumulated_start_stop_cycles": 25,
+		"specified_cycle_count_over_device_lifetime": 50000,
+		"specified_load_unload_count_over_device_lifetime": 600000,
+		"week_of_manufacture": "39",
+		"year_of_manufacture": "2021"
+	},
+	"scsi_transport_protocol": {
+		"name": "SAS (SPL-4)",
+		"value": 6
+	},
+	"scsi_vendor": "SEAGATE",
+	"scsi_version": "SPC-5",
+	"serial_number": "REDACTED",
+	"smart_status": {
+		"passed": true
+	},
+	"smart_support": {
+		"available": true,
+		"enabled": true
+	},
+	"smartctl": {
+		"argv": [
+			"smartctl",
+			"--json",
+			"--info",
+			"--health",
+			"--attributes",
+			"--capabilities",
+			"--tolerance=verypermissive",
+			"--nocheck=standby",
+			"--format=brief",
+			"--log=error",
+			"--log=background",
+			"--device=auto",
+			"/dev/sdj"
+		],
+		"build_info": "REDACTED",
+		"exit_status": 0,
+		"platform_info": "REDACTED",
+		"pre_release": false,
+		"svn_revision": "5530",
+		"version": [
+			7,
+			4
+		]
+	},
+	"temperature": {
+		"current": 26,
+		"drive_trip": 60
+	},
+	"temperature_warning": {
+		"enabled": false
+	},
+	"user_capacity": {
+		"blocks": 15628053168,
+		"bytes": 8001563222016
+	}
+}

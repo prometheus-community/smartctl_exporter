@@ -394,4 +394,42 @@ var (
 		},
 		nil,
 	)
+	metricSCSIBackgroundScanStatus = prometheus.NewDesc(
+		"smartctl_scsi_background_scan_status",
+		"SCSI background medium scan status code, as decoded by smartctl -l background (SBC-3 background scan status log parameter)",
+		[]string{
+			"device",
+		},
+		nil,
+	)
+	metricSCSIBackgroundScansTotal = prometheus.NewDesc(
+		"smartctl_scsi_background_scans_total",
+		"Number of SCSI background scans performed (a 16-bit device counter)",
+		[]string{
+			"device",
+		},
+		nil,
+	)
+	metricSCSIBackgroundScanResults = prometheus.NewDesc(
+		"smartctl_scsi_background_scan_results",
+		"Number of entries currently held in the SCSI background scan results log, by sense key, additional sense code (asc), qualifier (ascq), and reassign status. smartctl reads at most about 670 of the up to 2048 entries a device can hold",
+		[]string{
+			"device",
+			"sense_key",
+			"asc",
+			"ascq",
+			"reassign_status",
+		},
+		nil,
+	)
+	metricSCSIBackgroundScanLatestResultPowerOnSeconds = prometheus.NewDesc(
+		"smartctl_scsi_background_scan_latest_result_power_on_seconds",
+		"Accumulated power-on time when the most recent SCSI background scan result with this sense key and reassign status was logged, among the entries smartctl reads",
+		[]string{
+			"device",
+			"sense_key",
+			"reassign_status",
+		},
+		nil,
+	)
 )

@@ -17,6 +17,7 @@ import (
 	"fmt"
 	"log/slog"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/prometheus/client_golang/prometheus"
@@ -119,6 +120,7 @@ func (smart *SMARTctl) Collect() {
 		smart.mineSCSIErrorCounterLog()
 		smart.mineSCSIBytesRead()
 		smart.mineSCSIBytesWritten()
+		smart.mineSCSIBackgroundScan()
 	}
 }
 
@@ -673,6 +675,103 @@ func (smart *SMARTctl) mineSCSIErrorCounterLog() {
 			prometheus.GaugeValue,
 			SCSIHealth.Get("verify.total_uncorrected_errors").Float(),
 			smart.device.device,
+		)
+	}
+}
+
+// SBC-3 assigns background scan results log parameter codes 0001h-0800h to
+// medium scan events. Other codes are reserved or vendor specific, so their
+// layout is not defined by the standard and they are skipped.
+const (
+	scsiBackgroundScanFirstResultCode = 0x0001
+	scsiBackgroundScanLastResultCode  = 0x0800
+)
+
+type scsiBackgroundScanResultKey struct {
+	senseKey       int64
+	asc            int64
+	ascq           int64
+	reassignStatus int64
+}
+
+type scsiBackgroundScanLatestKey struct {
+	senseKey       int64
+	reassignStatus int64
+}
+
+func (smart *SMARTctl) mineSCSIBackgroundScan() {
+	bms := smart.json.Get("scsi_background_scan")
+	if !bms.Exists() {
+		return
+	}
+
+	if value := bms.Get("status.value"); value.Exists() {
+		smart.ch <- prometheus.MustNewConstMetric(
+			metricSCSIBackgroundScanStatus,
+			prometheus.GaugeValue,
+			value.Float(),
+			smart.device.device,
+		)
+	}
+	if value := bms.Get("status.number_scans_performed"); value.Exists() {
+		smart.ch <- prometheus.MustNewConstMetric(
+			metricSCSIBackgroundScansTotal,
+			prometheus.CounterValue,
+			value.Float(),
+			smart.device.device,
+		)
+	}
+
+	counts := make(map[scsiBackgroundScanResultKey]int)
+	latest := make(map[scsiBackgroundScanLatestKey]int64)
+	bms.ForEach(func(key, result gjson.Result) bool {
+		if !strings.HasPrefix(key.String(), "result_") {
+			return true
+		}
+		code := result.Get("parameter_code").Int()
+		if code < scsiBackgroundScanFirstResultCode || code > scsiBackgroundScanLastResultCode {
+			return true
+		}
+		senseKey := result.Get("sense_key.value")
+		if !senseKey.Exists() {
+			// smartctl emits only the parameter code for a short entry.
+			return true
+		}
+		k := scsiBackgroundScanResultKey{
+			senseKey:       senseKey.Int(),
+			asc:            result.Get("asc").Int(),
+			ascq:           result.Get("ascq").Int(),
+			reassignStatus: result.Get("reassign_status.value").Int(),
+		}
+		counts[k]++
+		lk := scsiBackgroundScanLatestKey{senseKey: k.senseKey, reassignStatus: k.reassignStatus}
+		minutes := result.Get("accumulated_power_on.minutes").Int()
+		if prev, ok := latest[lk]; !ok || minutes > prev {
+			latest[lk] = minutes
+		}
+		return true
+	})
+
+	for k, n := range counts {
+		smart.ch <- prometheus.MustNewConstMetric(
+			metricSCSIBackgroundScanResults,
+			prometheus.GaugeValue,
+			float64(n),
+			smart.device.device,
+			fmt.Sprintf("0x%x", k.senseKey),
+			fmt.Sprintf("0x%02x", k.asc),
+			fmt.Sprintf("0x%02x", k.ascq),
+			strconv.FormatInt(k.reassignStatus, 10),
+		)
+	}
+	for k, minutes := range latest {
+		smart.ch <- prometheus.MustNewConstMetric(
+			metricSCSIBackgroundScanLatestResultPowerOnSeconds,
+			prometheus.GaugeValue,
+			float64(minutes*60),
+			smart.device.device,
+			fmt.Sprintf("0x%x", k.senseKey),
+			strconv.FormatInt(k.reassignStatus, 10),
 		)
 	}
 }

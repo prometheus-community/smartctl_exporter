@@ -44,6 +44,10 @@ Flags:
                                  Device type to use during automatic scan. Special by-id value forces predictable device names. (repeatable)
       --smartctl.powermode-check="standby"
                                  Whether or not to check powermode before fetching data
+      --[no-]smartctl.scsi-background-scan-log
+                                 Read the SCSI background scan results log (smartctl --log=background, requires smartctl >= 7.3). A SCSI
+                                 device whose read of that log page fails, or with smartctl <= 7.5 that lacks it, sets bit 2 of the smartctl
+                                 exit status
       --web.telemetry-path="/metrics"
                                  Path under which to expose metrics
       --[no-]web.systemd-socket  Use systemd socket activation listeners instead of port listeners (Linux only).
