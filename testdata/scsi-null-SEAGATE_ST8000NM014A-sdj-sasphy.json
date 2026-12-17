@@ -1,0 +1,189 @@
+{
+	"device": {
+		"info_name": "/dev/sdj",
+		"name": "/dev/sdj",
+		"protocol": "SCSI",
+		"type": "scsi"
+	},
+	"device_type": {
+		"name": "disk",
+		"scsi_terminology": "Peripheral Device Type [PDT]",
+		"scsi_value": 0
+	},
+	"form_factor": {
+		"name": "3.5 inches",
+		"scsi_value": 2
+	},
+	"json_format_version": [
+		1,
+		0
+	],
+	"local_time": {
+		"asctime": "Fri Feb 13 23:31:30 2009 UTC",
+		"time_t": 1234567890
+	},
+	"logical_block_size": 512,
+	"logical_unit_id": "0x1234567890abcdef",
+	"physical_block_size": 4096,
+	"power_on_time": {
+		"hours": 28041,
+		"minutes": 39
+	},
+	"rotation_rate": 7200,
+	"scsi_error_counter_log": {
+		"read": {
+			"correction_algorithm_invocations": 333,
+			"errors_corrected_by_eccdelayed": 325,
+			"errors_corrected_by_eccfast": 0,
+			"errors_corrected_by_rereads_rewrites": 0,
+			"gigabytes_processed": "1782598.494",
+			"total_errors_corrected": 325,
+			"total_uncorrected_errors": 2
+		},
+		"verify": {
+			"correction_algorithm_invocations": 3,
+			"errors_corrected_by_eccdelayed": 3,
+			"errors_corrected_by_eccfast": 0,
+			"errors_corrected_by_rereads_rewrites": 0,
+			"gigabytes_processed": "4098.139",
+			"total_errors_corrected": 3,
+			"total_uncorrected_errors": 0
+		},
+		"write": {
+			"correction_algorithm_invocations": 0,
+			"errors_corrected_by_eccdelayed": 0,
+			"errors_corrected_by_eccfast": 0,
+			"errors_corrected_by_rereads_rewrites": 0,
+			"gigabytes_processed": "213998.161",
+			"total_errors_corrected": 0,
+			"total_uncorrected_errors": 0
+		}
+	},
+	"scsi_grown_defect_list": 0,
+	"scsi_lb_provisioning": {
+		"management_enabled": {
+			"name": "LBPME",
+			"value": 0
+		},
+		"name": "fully provisioned",
+		"read_zeros": {
+			"name": "LBPRZ",
+			"value": 0
+		},
+		"value": 0
+	},
+	"scsi_model_name": "SEAGATE ST8000NM014A",
+	"scsi_product": "ST8000NM014A",
+	"scsi_protection_interval_bytes_per_lb": 8,
+	"scsi_protection_type": 2,
+	"scsi_revision": "CSLE",
+	"scsi_sas_port_0": {
+		"generation_code": 0,
+		"number_of_phys": 1,
+		"phy_0": {
+			"attached_device_type": "SAS or SATA device",
+			"attached_initiator_port": {
+				"ssp_stp_smp": "111"
+			},
+			"attached_phy_identifier": 1,
+			"attached_reason": "unknown",
+			"attached_sas_address": "0x1234567890abcdef",
+			"attached_target_port": {
+				"ssp_stp_smp": "000"
+			},
+			"identifier": 0,
+			"invalid_dword_count": 0,
+			"loss_of_dword_synchronization_count": 16,
+			"negotiated_logical_link_rate": "phy enabled; 12 Gbps",
+			"phy_reset_problem_count": 0,
+			"reason": "unknown",
+			"running_disparity_error_count": 0,
+			"sas_address": "0x1234567890abcdef"
+		},
+		"relative_target_port_id": 1
+	},
+	"scsi_sas_port_1": {
+		"generation_code": 0,
+		"number_of_phys": 1,
+		"phy_0": {
+			"attached_device_type": "no device attached",
+			"attached_initiator_port": {
+				"ssp_stp_smp": "000"
+			},
+			"attached_phy_identifier": 0,
+			"attached_reason": "unknown",
+			"attached_sas_address": "0x1234567890abcdef",
+			"attached_target_port": {
+				"ssp_stp_smp": "000"
+			},
+			"identifier": 1,
+			"invalid_dword_count": 0,
+			"loss_of_dword_synchronization_count": 0,
+			"negotiated_logical_link_rate": "phy enabled; unknown",
+			"phy_reset_problem_count": 0,
+			"reason": "unknown",
+			"running_disparity_error_count": 0,
+			"sas_address": "0x1234567890abcdef"
+		},
+		"relative_target_port_id": 2
+	},
+	"scsi_start_stop_cycle_counter": {
+		"accumulated_load_unload_cycles": 1445,
+		"accumulated_start_stop_cycles": 25,
+		"specified_cycle_count_over_device_lifetime": 50000,
+		"specified_load_unload_count_over_device_lifetime": 600000,
+		"week_of_manufacture": "39",
+		"year_of_manufacture": "2021"
+	},
+	"scsi_transport_protocol": {
+		"name": "SAS (SPL-4)",
+		"value": 6
+	},
+	"scsi_vendor": "SEAGATE",
+	"scsi_version": "SPC-5",
+	"serial_number": "REDACTED",
+	"smart_status": {
+		"passed": true
+	},
+	"smart_support": {
+		"available": true,
+		"enabled": true
+	},
+	"smartctl": {
+		"argv": [
+			"smartctl",
+			"--json",
+			"--info",
+			"--health",
+			"--attributes",
+			"--capabilities",
+			"--tolerance=verypermissive",
+			"--nocheck=standby",
+			"--format=brief",
+			"--log=error",
+			"--log=sasphy",
+			"--device=auto",
+			"/dev/sdj"
+		],
+		"build_info": "REDACTED",
+		"exit_status": 0,
+		"platform_info": "REDACTED",
+		"pre_release": false,
+		"svn_revision": "5530",
+		"version": [
+			7,
+			4
+		]
+	},
+	"temperature": {
+		"current": 26,
+		"drive_trip": 60
+	},
+	"temperature_warning": {
+		"enabled": false
+	},
+	"user_capacity": {
+		"blocks": 15628053168,
+		"bytes": 8001563222016
+	}
+}

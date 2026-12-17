@@ -6,6 +6,7 @@ import json
 import sys
 import copy
 import os
+import re
 
 def main():
     for arg in sys.argv[1:]:
@@ -41,6 +42,10 @@ REDACTED_ASCTIME = "Fri Feb 13 23:31:30 2009 UTC" # TODO: generate from TIME_T, 
 REDACTED_HEX16_STR = '0x1234567890abcdef'
 REDACTED_UINT32 = 1234567890
 
+SAS_PORT_RE = re.compile(r'^scsi_sas_port_\d+$')
+SAS_PHY_RE = re.compile(r'^phy_\d+$')
+SAS_ADDRESS_FIELDS = ['sas_address', 'attached_sas_address']
+
 REDACT_FIELDS = [
     {'k': ['smartctl','platform_info'], 'v': REDACTED_STRING},
     {'k': ['smartctl','build_info'], 'v': REDACTED_STRING},
@@ -59,6 +64,13 @@ def redact_data(data):
         #newval = str(f['v'])+str(f['k']) # for debugging
         newval = f['v']
         mutate_nested_dict(newdata, f['k'], newval, if_present=True)
+    # SAS addresses of the drive and of the attached device (--log=sasphy)
+    for pk, port in newdata.items():
+        if SAS_PORT_RE.match(pk) and isinstance(port, dict):
+            for phk, phy in port.items():
+                if SAS_PHY_RE.match(phk) and isinstance(phy, dict):
+                    for f in SAS_ADDRESS_FIELDS:
+                        mutate_nested_dict(phy, [f], REDACTED_HEX16_STR, if_present=True)
     return newdata
 
 if __name__ == '__main__':

@@ -95,6 +95,10 @@ func (i *SMARTctlManagerCollector) Describe(ch chan<- *prometheus.Desc) {
 	ch <- metricWriteErrorsCorrectedByEccFast
 	ch <- metricWriteErrorsCorrectedByEccDelayed
 	ch <- metricWriteTotalUncorrectedErrors
+	ch <- metricSCSISasPhyInvalidDwords
+	ch <- metricSCSISasPhyRunningDisparityErrors
+	ch <- metricSCSISasPhyLossOfDwordSync
+	ch <- metricSCSISasPhyResetProblems
 }
 
 // Collect is called by the Prometheus registry when collecting metrics.
@@ -163,6 +167,9 @@ var (
 	smartctlPowerModeCheck = kingpin.Flag("smartctl.powermode-check",
 		"Whether or not to check powermode before fetching data",
 	).Default("standby").String()
+	smartctlSasPhyLog = kingpin.Flag("smartctl.sas-phy-log",
+		"Collect the link error counters of the drive-side SAS phys from the Protocol Specific Port log page (smartctl --log=sasphy). Requires smartctl 7.3 or newer for JSON output. SCSI devices that do not list the log page are skipped silently by smartctl. A failed read of the log, or a page that is not SAS, sets bit 2 of smartctl exit status, which is logged as a warning and reported in smartctl_device_smartctl_exit_status.",
+	).Default("false").Bool()
 )
 
 // scanDevices uses smartctl to gather the list of available devices.
