@@ -218,6 +218,16 @@ var (
 		},
 		nil,
 	)
+	metricDeviceSataPhyEvents = prometheus.NewDesc(
+		"smartctl_device_sata_phy_events_total",
+		"SATA Phy Event Counters of an ATA device, by counter id, read with --smartctl.sata-phy-log. A device counter stops at its maximum value instead of wrapping around.",
+		[]string{
+			"device",
+			"id",
+			"event",
+		},
+		nil,
+	)
 	metricDeviceExitStatus = prometheus.NewDesc(
 		"smartctl_device_smartctl_exit_status",
 		"Exit status of smartctl on device",

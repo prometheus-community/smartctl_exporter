@@ -44,6 +44,12 @@ Flags:
                                  Device type to use during automatic scan. Special by-id value forces predictable device names. (repeatable)
       --smartctl.powermode-check="standby"
                                  Whether or not to check powermode before fetching data
+      --[no-]smartctl.sata-phy-log
+                                 Read the SATA Phy Event Counters log of ATA devices (smartctl --log=sataphy, smartctl 7.0 or newer)
+                                 and export it as smartctl_device_sata_phy_events_total. smartctl skips the log, without setting an
+                                 exit status bit, on devices whose IDENTIFY data does not report support for it. A failed read of
+                                 the log sets bit 2 of the smartctl exit status, which the exporter logs as a warning and reports in
+                                 smartctl_device_smartctl_exit_status.
       --web.telemetry-path="/metrics"
                                  Path under which to expose metrics
       --[no-]web.systemd-socket  Use systemd socket activation listeners instead of port listeners (Linux only).
