@@ -41,3 +41,35 @@ func TestDeviceFilter(t *testing.T) {
 		}
 	}
 }
+
+func TestDeviceFilterPathAndLabel(t *testing.T) {
+	tests := []struct {
+		ignore         string
+		accept         string
+		deviceName     string
+		deviceType     string
+		expectedResult bool
+	}{
+		// Patterns written against the label keep working.
+		{"^sda$", "", "/dev/sda", "auto", true},
+		{"", "^sda$", "/dev/sda", "auto", false},
+		{"", "^sda$", "/dev/sdb", "auto", true},
+		// Patterns written against the device path as reported by smartctl --scan.
+		{"^/dev/sda$", "", "/dev/sda", "auto", true},
+		{"^/dev/sda$", "", "/dev/sdb", "auto", false},
+		{"", "^/dev/sda$", "/dev/sda", "auto", false},
+		{"", "^/dev/sda$", "/dev/sdb", "auto", true},
+		{"^/dev/disk/by-id/ata-FOO", "", "/dev/disk/by-id/ata-FOO_123", "auto", true},
+		{"^/dev/bus/0$", "", "/dev/bus/0", "megaraid,1", true},
+	}
+
+	for _, test := range tests {
+		filter := newDeviceFilter(test.ignore, test.accept)
+		label := buildDeviceLabel(test.deviceName, test.deviceType)
+		result := filter.ignored(test.deviceName, label)
+
+		if result != test.expectedResult {
+			t.Errorf("ignorePattern=%v acceptPattern=%v name=%v label=%v expected=%v result=%v", test.ignore, test.accept, test.deviceName, label, test.expectedResult, result)
+		}
+	}
+}

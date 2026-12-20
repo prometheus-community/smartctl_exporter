@@ -182,7 +182,7 @@ func scanDevices(logger *slog.Logger) []Device {
 		}
 
 		deviceLabel := buildDeviceLabel(deviceName, deviceType)
-		if filter.ignored(deviceLabel) {
+		if filter.ignored(deviceName, deviceLabel) {
 			logger.Info("Ignoring device", "name", deviceLabel)
 		} else {
 			logger.Info("Found device", "name", deviceLabel)

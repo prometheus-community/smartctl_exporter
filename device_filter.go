@@ -15,6 +15,7 @@ package main
 
 import (
 	"regexp"
+	"slices"
 )
 
 type deviceFilter struct {
@@ -34,8 +35,10 @@ func newDeviceFilter(ignoredPattern, acceptPattern string) (f deviceFilter) {
 	return
 }
 
-// ignored returns whether the device should be ignored
-func (f *deviceFilter) ignored(name string) bool {
-	return ((f.ignorePattern != nil && f.ignorePattern.MatchString(name)) ||
-		(f.acceptPattern != nil && !f.acceptPattern.MatchString(name)))
+// ignored returns whether the device should be ignored. A device can be
+// identified by several names (e.g. its path and its label), a pattern
+// matches the device if it matches any of them.
+func (f *deviceFilter) ignored(names ...string) bool {
+	return ((f.ignorePattern != nil && slices.ContainsFunc(names, f.ignorePattern.MatchString)) ||
+		(f.acceptPattern != nil && !slices.ContainsFunc(names, f.acceptPattern.MatchString)))
 }
