@@ -198,18 +198,30 @@ func scanDevices(logger *slog.Logger) []Device {
 }
 
 func buildDevicesFromFlag(devices []Device) []Device {
-	// TODO: deduplication?
+	// Devices are keyed by label, since two devices with the same label would
+	// produce duplicate metrics. Explicitly configured devices take precedence
+	// over scanned ones.
+	index := make(map[string]int, len(devices))
+	for i, device := range devices {
+		index[device.Label] = i
+	}
 	for _, device := range *smartctlDevices {
 		deviceName, deviceType, _ := strings.Cut(device, ";")
 		if deviceType == "" {
 			deviceType = "auto"
 		}
 
-		devices = append(devices, Device{
+		d := Device{
 			Name:  deviceName,
 			Type:  deviceType,
 			Label: buildDeviceLabel(deviceName, deviceType),
-		})
+		}
+		if i, ok := index[d.Label]; ok {
+			devices[i] = d
+			continue
+		}
+		index[d.Label] = len(devices)
+		devices = append(devices, d)
 	}
 	return devices
 }
