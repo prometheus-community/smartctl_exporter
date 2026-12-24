@@ -43,6 +43,11 @@ func TestJSONIsOk(t *testing.T) {
 			want: true,
 		},
 		{
+			name: "error with failed S.M.A.R.T. status",
+			json: `{"smartctl": {"messages": [` + errorLogFailed + `], "exit_status": 12}, "smart_status": {"passed": false}}`,
+			want: true,
+		},
+		{
 			name: "error without S.M.A.R.T. status",
 			json: `{"smartctl": {"messages": [{"string": "Smartctl open device: /dev/sdz failed: No such device", "severity": "error"}], "exit_status": 2}}`,
 			want: false,
