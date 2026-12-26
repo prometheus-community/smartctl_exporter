@@ -378,14 +378,14 @@ smartctl_device_attribute{attribute_flags_long="updated_online,performance,auto_
 smartctl_device_attribute{attribute_flags_long="updated_online,performance,auto_keep",attribute_flags_short="-OS--K",attribute_id="226",attribute_name="Load-in_Time",attribute_value_type="worst",device="/dev/sdb"} 100
 smartctl_device_attribute{attribute_flags_long="updated_online,performance,auto_keep",attribute_flags_short="-OS--K",attribute_id="226",attribute_name="Load-in_Time",attribute_value_type="worst",device="/dev/sdc"} 100
 # HELP smartctl_device_available_spare Normalized percentage (0 to 100%) of the remaining spare capacity available
-# TYPE smartctl_device_available_spare counter
+# TYPE smartctl_device_available_spare gauge
 smartctl_device_available_spare{device="/dev/nvme0"} 100
 smartctl_device_available_spare{device="/dev/sda"} 0
 smartctl_device_available_spare{device="/dev/sdb"} 0
 smartctl_device_available_spare{device="/dev/sdc"} 0
 smartctl_device_available_spare{device="/dev/sdd"} 0
 # HELP smartctl_device_available_spare_threshold When the Available Spare falls below the threshold indicated in this field, an asynchronous event completion may occur. The value is indicated as a normalized percentage (0 to 100%)
-# TYPE smartctl_device_available_spare_threshold counter
+# TYPE smartctl_device_available_spare_threshold gauge
 smartctl_device_available_spare_threshold{device="/dev/nvme0"} 0
 smartctl_device_available_spare_threshold{device="/dev/sda"} 0
 smartctl_device_available_spare_threshold{device="/dev/sdb"} 0
@@ -432,7 +432,7 @@ smartctl_device_capacity_bytes{device="/dev/sdb"} 1.2000138625024e+13
 smartctl_device_capacity_bytes{device="/dev/sdc"} 1.2000138625024e+13
 smartctl_device_capacity_bytes{device="/dev/sdd"} 1.28035675648e+11
 # HELP smartctl_device_critical_warning This field indicates critical warnings for the state of the controller
-# TYPE smartctl_device_critical_warning counter
+# TYPE smartctl_device_critical_warning gauge
 smartctl_device_critical_warning{device="/dev/nvme0"} 4
 smartctl_device_critical_warning{device="/dev/sda"} 0
 smartctl_device_critical_warning{device="/dev/sdb"} 0
@@ -465,7 +465,7 @@ smartctl_device_num_err_log_entries{device="/dev/sdb"} 0
 smartctl_device_num_err_log_entries{device="/dev/sdc"} 0
 smartctl_device_num_err_log_entries{device="/dev/sdd"} 0
 # HELP smartctl_device_percentage_used Device write percentage used
-# TYPE smartctl_device_percentage_used counter
+# TYPE smartctl_device_percentage_used gauge
 smartctl_device_percentage_used{device="/dev/nvme0"} 161
 smartctl_device_percentage_used{device="/dev/sda"} 0
 smartctl_device_percentage_used{device="/dev/sdb"} 0

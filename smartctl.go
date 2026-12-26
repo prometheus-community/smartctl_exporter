@@ -332,7 +332,7 @@ func (smart *SMARTctl) mineDeviceSCTStatus() {
 func (smart *SMARTctl) mineNvmePercentageUsed() {
 	smart.ch <- prometheus.MustNewConstMetric(
 		metricDevicePercentageUsed,
-		prometheus.CounterValue,
+		prometheus.GaugeValue,
 		smart.json.Get("nvme_smart_health_information_log.percentage_used").Float(),
 		smart.device.device,
 	)
@@ -341,7 +341,7 @@ func (smart *SMARTctl) mineNvmePercentageUsed() {
 func (smart *SMARTctl) mineNvmeAvailableSpare() {
 	smart.ch <- prometheus.MustNewConstMetric(
 		metricDeviceAvailableSpare,
-		prometheus.CounterValue,
+		prometheus.GaugeValue,
 		smart.json.Get("nvme_smart_health_information_log.available_spare").Float(),
 		smart.device.device,
 	)
@@ -350,7 +350,7 @@ func (smart *SMARTctl) mineNvmeAvailableSpare() {
 func (smart *SMARTctl) mineNvmeAvailableSpareThreshold() {
 	smart.ch <- prometheus.MustNewConstMetric(
 		metricDeviceAvailableSpareThreshold,
-		prometheus.CounterValue,
+		prometheus.GaugeValue,
 		smart.json.Get("nvme_smart_health_information_log.available_spare_threshold").Float(),
 		smart.device.device,
 	)
@@ -359,7 +359,7 @@ func (smart *SMARTctl) mineNvmeAvailableSpareThreshold() {
 func (smart *SMARTctl) mineNvmeCriticalWarning() {
 	smart.ch <- prometheus.MustNewConstMetric(
 		metricDeviceCriticalWarning,
-		prometheus.CounterValue,
+		prometheus.GaugeValue,
 		smart.json.Get("nvme_smart_health_information_log.critical_warning").Float(),
 		smart.device.device,
 	)

@@ -14,7 +14,14 @@
 package main
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
+
+	"github.com/prometheus/client_golang/prometheus"
+	dto "github.com/prometheus/client_model/go"
+	"github.com/prometheus/common/promslog"
+	"github.com/tidwall/gjson"
 )
 
 func TestBuildDeviceLabel(t *testing.T) {
@@ -39,6 +46,50 @@ func TestBuildDeviceLabel(t *testing.T) {
 		result := buildDeviceLabel(test.deviceName, test.deviceType)
 		if result != test.expectedLabel {
 			t.Errorf("deviceName=%v deviceType=%v expected=%v result=%v", test.deviceName, test.deviceType, test.expectedLabel, result)
+		}
+	}
+}
+
+func TestNVMeHealthMetricTypes(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("testdata", "INTEL_SSDPE2KX080T8_1.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	ch := make(chan prometheus.Metric, 1000)
+	smart := NewSMARTctl(promslog.NewNopLogger(), gjson.ParseBytes(data), ch, Device{Label: "nvme0"})
+	smart.Collect()
+	close(ch)
+
+	metrics := map[*prometheus.Desc]*dto.Metric{}
+	for m := range ch {
+		var pb dto.Metric
+		if err := m.Write(&pb); err != nil {
+			t.Fatal(err)
+		}
+		metrics[m.Desc()] = &pb
+	}
+
+	// These values describe the current state of the drive.
+	gauges := map[*prometheus.Desc]float64{
+		metricDevicePercentageUsed:          0,
+		metricDeviceAvailableSpare:          100,
+		metricDeviceAvailableSpareThreshold: 10,
+		metricDeviceCriticalWarning:         0,
+	}
+	for desc, expected := range gauges {
+		m := metrics[desc]
+		if m.GetGauge() == nil {
+			t.Errorf("expected a gauge, got %v for %s", m, desc)
+		} else if value := m.GetGauge().GetValue(); value != expected {
+			t.Errorf("expected=%v result=%v for %s", expected, value, desc)
+		}
+	}
+
+	// These values only go up over the life of the controller.
+	for _, desc := range []*prometheus.Desc{metricDeviceMediaErrors, metricDeviceNumErrLogEntries} {
+		if m := metrics[desc]; m.GetCounter() == nil {
+			t.Errorf("expected a counter, got %v for %s", m, desc)
 		}
 	}
 }
